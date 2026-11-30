@@ -10,11 +10,8 @@
   ]);
   const TWO_CHAR = ['==', '!=', '<=', '>=', '&&', '||'];
 
-  /* varela.svg, inlined; fill tracks the theme via currentColor */
-  const LOGO = '<svg class="logo" viewBox="0 0 921 213" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Varela">' +
-    '<g transform="matrix(149.309,0,0,149.309,879.991,167.854)"></g>' +
-    '<text x="94.478px" y="167.854px" style="font-family:\'Lato-Regular\', \'Lato\', sans-serif;font-size:149.309px;fill:currentColor;">V<tspan x="232.14px 379.956px 522.396px 655.43px 778.461px " y="167.854px 167.854px 167.854px 167.854px 167.854px ">ARELA</tspan></text>' +
-    '</svg>';
+  /* varela.svg */
+  const LOGO = '<img src="../images/varela-logo.svg" alt="Varela">';
 
   function esc(s) {
     return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');

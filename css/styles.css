@@ -79,7 +79,14 @@ header .brand {
   font-family: var(--font-ui); font-weight: 600; font-size: .75rem;
   letter-spacing: .14em; text-transform: uppercase; color: var(--teal); margin: 0 0 .6rem;
 }
-header .logo { display: block; width: 100%; max-width: 18rem; height: auto; margin: 0 0 .9rem; color: var(--logo); }
+header img {
+  display: block;
+  width: 35vw;
+  max-width: none;
+  height: auto;
+  margin: 0 0 .9rem;
+  color: var(--logo);
+}
 .theme-toggle {
   position: fixed; top: .9rem; right: .9rem; z-index: 10;
   display: inline-flex; align-items: center; justify-content: center;

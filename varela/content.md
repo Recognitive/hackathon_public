@@ -32,7 +32,7 @@ Reflection spans two complementary modes:
 - **Endo-homoiconicity and reflection:** internal, in-process, and functional
 - **Exo-homoiconicity and reflection:** generic models serialised and marshalled across process boundaries by domain-agnostic algorithms
 
-Because the language is defined by its models rather than a fixed syntax, model data can be transported as ordinary exo-data (in Varela Exchange, or mapped to JSON and YAML) so external tools and systems can inspect and reason on the system directly. Older grammars can always be parsed into newer models, and alternative surface grammars—including Varela’s native syntax—bind directly to the underlying language models as a first-class principle.
+Because the language is defined by its models rather than a fixed syntax, model data can be transported as ordinary exo-data (in Varela Exchange, or mapped to JSON and YAML) so external tools and systems can inspect and reason on the system directly. Older grammars can always be parsed into newer models, and alternative surface grammars — including Varela’s native syntax — bind directly to the underlying language models as a first-class principle.
 
 ## Foundations
 
