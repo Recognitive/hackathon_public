@@ -1,4 +1,4 @@
-import { runLapis } from "./lapis.js";
+import { runVarela } from "./varela.js";
 import { splitArgv } from "./argv.js";
 
 const argvEl = document.getElementById("argv");
@@ -15,7 +15,7 @@ async function run() {
   outEl.textContent = "Running…";
   runBtn.disabled = true;
   try {
-    const { exitCode, stdout, stderr } = await runLapis(argv, {
+    const { exitCode, stdout, stderr } = await runVarela(argv, {
       stdin: stdinEl.value,
     });
     const body = [stdout, stderr].filter(Boolean).join("");

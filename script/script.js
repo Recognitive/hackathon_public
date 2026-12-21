@@ -202,7 +202,7 @@
         }
         i += 1; // closing fence
         const src = body.join('\n');
-        const highlighted = (lang === 'lps' || lang === 'vson')
+        const highlighted = (lang === 'vla' || lang === 'xvla')
           ? highlightVarela(src)
           : highlightText(src);
         html += '<pre><span class="lang-tag">' + esc(lang) + '</span><code class="language-' +
