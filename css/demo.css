@@ -108,6 +108,7 @@ button.ghost {
   white-space: pre-wrap;
   border: 1px solid var(--line);
   background: rgba(26, 24, 20, 0.04);
+  color: var(--ink);
 }
 
 #out.err { color: var(--err); }
