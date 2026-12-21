@@ -1,16 +1,16 @@
 /**
- * Browser Lapis host: WASI wasm + embedded virtual filesystem.
+ * Browser Varela host: WASI wasm + embedded virtual filesystem.
  *
- *   import { runLapis } from "./lapis.js";
- *   const { exitCode, stdout, stderr } = await runLapis([
+ *   import { runVarela } from "./varela.js";
+ *   const { exitCode, stdout, stderr } = await runVarela([
  *     "fizzbuzz", "fizz-buzz", "--inputs", "7", "21", "105",
  *   ]);
  *
  * `files` overlays writable files on the bundled tree, relative to the root, so a
  * document that is not among the bundled commands can run:
  *
- *   await runLapis(["/lapis/work/hello.lson", "Ada"], {
- *     files: { "work/hello.lps": "...", "work/hello.lson": "..." },
+ *   await runVarela(["/varela/work/hello.xvla", "Ada"], {
+ *     files: { "work/hello.vla": "...", "work/hello.xvla": "..." },
  *   });
  */
 import {
@@ -23,7 +23,7 @@ import {
   PreopenDirectory,
 } from "@bjorn3/browser_wasi_shim";
 
-export const ROOT = "/lapis";
+export const ROOT = "/varela";
 
 function decodeFile(b64) {
   const bin = atob(b64);
@@ -81,21 +81,21 @@ function toInodes(tree, overlay) {
 }
 
 // Replaced at publish time so Pages/CDN caches cannot serve a stale FS after a secret change.
-const BUILD_ID = "20261104172207";
+const BUILD_ID = "20261221161742";
 
 const loaded = new Map();
 
-/** Fetches and compiles lapis.wasm and decodes root.json, once per base URL. */
+/** Fetches and compiles varela.wasm and decodes root.json, once per base URL. */
 export function loadAssets(baseUrl) {
   const base = baseUrl.endsWith("/") ? baseUrl : baseUrl + "/";
   if (!loaded.has(base)) {
     const q = `?v=${encodeURIComponent(BUILD_ID)}`;
     const promise = (async () => {
       const [wasmRes, rootRes] = await Promise.all([
-        fetch(new URL("lapis.wasm" + q, base)),
+        fetch(new URL("varela.wasm" + q, base)),
         fetch(new URL("root.json" + q, base)),
       ]);
-      if (!wasmRes.ok) throw new Error(`failed to fetch lapis.wasm: ${wasmRes.status}`);
+      if (!wasmRes.ok) throw new Error(`failed to fetch varela.wasm: ${wasmRes.status}`);
       if (!rootRes.ok) throw new Error(`failed to fetch root.json: ${rootRes.status}`);
       return {
         wasm: await WebAssembly.compile(await wasmRes.arrayBuffer()),
@@ -111,7 +111,7 @@ export function loadAssets(baseUrl) {
 /**
  * Runs the host once on assets from loadAssets (or built by hand).
  * @param {{wasm: WebAssembly.Module, tree: object}} assets
- * @param {string[]} argv  Lapis argv (no program name)
+ * @param {string[]} argv  Varela argv (no program name)
  * @param {object} [opts]
  * @param {string} [opts.stdin=""]
  * @param {Record<string, string|Uint8Array>} [opts.files]  Overlay, relative to ROOT
@@ -141,7 +141,7 @@ export async function runWithAssets(assets, argv, opts = {}) {
     new PreopenDirectory(ROOT, toInodes(assets.tree, files)),
   ];
 
-  const wasi = new WASI(["lapis", ...argv], [`LAPIS_ROOT=${ROOT}`], fds, { debug: false });
+  const wasi = new WASI(["varela", ...argv], [`VARELA_ROOT=${ROOT}`], fds, { debug: false });
   const instance = await WebAssembly.instantiate(assets.wasm, {
     wasi_snapshot_preview1: wasi.wasiImport,
   });
@@ -153,7 +153,7 @@ export async function runWithAssets(assets, argv, opts = {}) {
     if (e instanceof WASIProcExit) exitCode = e.code;
     // A Rust panic ends in `unreachable`; report it like a crashed process.
     else if (e instanceof WebAssembly.RuntimeError) {
-      stderrChunks.push(`lapis: host crashed (${e.message})\n`);
+      stderrChunks.push(`varela: host crashed (${e.message})\n`);
       exitCode = 134;
     } else throw e;
   }
@@ -166,11 +166,11 @@ export async function runWithAssets(assets, argv, opts = {}) {
 }
 
 /**
- * @param {string[]} argv  Lapis argv (no program name), e.g. ["fizzbuzz","fizz-buzz",...]
+ * @param {string[]} argv  Varela argv (no program name), e.g. ["fizzbuzz","fizz-buzz",...]
  * @param {object} [opts]  As runWithAssets, plus:
- * @param {string} [opts.baseUrl="./dist/"]  Where lapis.wasm + root.json live
+ * @param {string} [opts.baseUrl="./dist/"]  Where varela.wasm + root.json live
  */
-export async function runLapis(argv, opts = {}) {
+export async function runVarela(argv, opts = {}) {
   const { baseUrl = new URL("./dist/", import.meta.url).href, ...rest } = opts;
   return runWithAssets(await loadAssets(baseUrl), argv, rest);
 }
